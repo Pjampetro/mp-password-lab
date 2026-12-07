@@ -1,3 +1,4 @@
+import os
 from flask import Flask, request, render_template_string
 import hashlib
 import math
@@ -155,4 +156,4 @@ def leak():
 
 if __name__ == "__main__":
     from waitress import serve
-    serve(app, host="127.0.0.1", port=5000)
+    serve(app, host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
